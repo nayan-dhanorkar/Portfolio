@@ -1,0 +1,84 @@
+/* Animations specific to Anti-Gravity effect */
+
+:root {
+    --animation-state: running;
+}
+
+@keyframes float-slow {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes float-medium {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes float-fast {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+.float-slow {
+    animation: float-slow 6s ease-in-out infinite;
+    animation-play-state: var(--animation-state) !important;
+}
+
+.float-medium {
+    animation: float-medium 5s ease-in-out infinite;
+    animation-play-state: var(--animation-state) !important;
+}
+
+.float-fast {
+    animation: float-fast 4s ease-in-out infinite;
+    animation-play-state: var(--animation-state) !important;
+}
+
+/* Orb specific override to ensure it pauses too */
+.orb {
+    animation-play-state: var(--animation-state) !important;
+}
+
+
+/* Staggered entry */
+.stagger-1 {
+    animation-delay: 0.1s;
+}
+
+.stagger-2 {
+    animation-delay: 0.2s;
+}
+
+.stagger-3 {
+    animation-delay: 0.3s;
+}
+
+.stagger-4 {
+    animation-delay: 0.4s;
+}
+
+.parallax-item {
+    transition: transform 0.1s linear;
+    will-change: transform;
+}

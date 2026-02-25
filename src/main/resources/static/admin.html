@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | Portfolio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .admin-container {
+            max-width: 800px;
+            margin: 100px auto;
+            padding: 2rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .dashboard-section {
+            margin-bottom: 3rem;
+        }
+
+        .item-list {
+            margin-top: 1rem;
+        }
+
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem;
+            border-bottom: 1px solid var(--glass-border);
+            align-items: center;
+        }
+
+        /* Delete btn styles moved to style.css */
+    </style>
+</head>
+
+<body>
+
+    <header class="glass-nav">
+        <div class="logo">ADMIN PANEL</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Back to Site</a></li>
+                <li><a href="#" id="logout-btn" class="hidden">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="admin-container">
+
+        <!-- Login Form -->
+        <div id="login-section" class="glass-card">
+            <h2 style="margin-bottom: 1.5rem;">Admin Login</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="btn-primary">Login</button>
+                <p id="login-error" style="color: red; margin-top: 1rem; display: none;">Invalid credentials</p>
+            </form>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="dashboard-section" class="hidden">
+            <h1 style="margin-bottom: 2rem;">Dashboard</h1>
+
+            <!-- Skill Showcase Management -->
+            <div class="glass-card dashboard-section">
+                <h2>Manage Skill Showcases (My Skills)</h2>
+                <form id="showcase-form"
+                    style="margin-top: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--glass-border);">
+                    <div class="form-group">
+                        <input type="text" id="showcase-title" placeholder="Title (e.g. Competitive Programming)"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="showcase-desc" placeholder="Description" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="showcase-img" placeholder="Image URL (e.g. images/cp.png)" required>
+                    </div>
+                    <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <input type="text" id="showcase-btn-text" placeholder="Button Text (Optional)">
+                        <input type="text" id="showcase-btn-link" placeholder="Button Link (Optional)">
+                    </div>
+                    <button type="submit" class="btn-primary">Add Showcase</button>
+                </form>
+                <div id="admin-showcase-list" class="item-list"></div>
+            </div>
+
+            <!-- Skills (Tools & Tech) Management -->
+            <div class="glass-card dashboard-section">
+                <h2>Manage Tools & Technologies</h2>
+                <form id="skill-form"
+                    style="margin-top: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--glass-border);">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem;">
+                        <input type="text" id="skill-name" placeholder="Skill Name" required>
+                    </div>
+                    <button type="submit" class="btn-primary" style="margin-top: 1rem;">Add Tool/Tech</button>
+                </form>
+                <div id="admin-skills-list" class="item-list"></div>
+            </div>
+
+            <!-- Projects Management -->
+            <div class="glass-card dashboard-section">
+                <h2>Manage Projects</h2>
+                <form id="project-form"
+                    style="margin-top: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--glass-border);">
+                    <div class="form-group">
+                        <input type="text" id="project-title" placeholder="Project Title" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="project-desc" placeholder="Description" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="project-tech" placeholder="Tech Stack (comma separated)" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="project-img" placeholder="Image URL (e.g. images/project.png)">
+                    </div>
+                    <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <input type="text" id="project-repo" placeholder="Repo URL">
+                        <input type="text" id="project-demo" placeholder="Demo URL">
+                    </div>
+                    <button type="submit" class="btn-primary">Add Project</button>
+                </form>
+                <div id="admin-projects-list" class="item-list"></div>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="js/admin_panel.js"></script>
+</body>
+
+</html>
