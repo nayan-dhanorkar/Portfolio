@@ -1,98 +1,87 @@
-# Anti-Gravity Portfolio
+# Portfolio
 
-A clean, professional, placement-ready personal portfolio website featuring a **Spring Boot** backend and a **Vanilla JavaScript** frontend. The design philosophy centers on "Anti-Gravity"—subtle floating elements and smooth parallax effects that demonstrate backend engineering stability with controlled frontend finesse.
+A personal portfolio website built with a **Spring Boot** backend and **Vanilla JavaScript** frontend. The design emphasizes smooth, subtle animations and a clean glassmorphism aesthetic — professional without being distracting.
 
 ## Architecture
 
-This project follows a clean, layered architecture:
+**Backend — Spring Boot 3.x (Java 17)**
+- RESTful API with Role-Based Access Control (RBAC)
+- Layered architecture: Controller → Service → Repository
+- Spring Data JPA with MySQL
+- Stateless JWT authentication
 
-- **Backend**: Spring Boot 3.x (Java 17)
-  - **Controller Layer**: RESTful endpoints with Role-Based Access Control (RBAC).
-  - **Service Layer**: Business logic isolation.
-  - **Repository Layer**: Spring Data JPA interacting with **MySQL**.
-  - **Security**: JWT-based stateless authentication.
-- **Frontend**: Vanilla HTML/CSS/JS (No frameworks)
-  - **Design**: Glassmorphism, subtle animations, and responsiveness.
-  - **Logic**: Async API integration using Fetch API.
-  - **Motion**: Custom "Anti-Gravity" engine using CSS keyframes and Scroll events.
+**Frontend — Vanilla HTML/CSS/JS**
+- Glassmorphism UI with subtle floating animations and scroll-based parallax
+- Async API integration via Fetch API
+- No frameworks — lightweight and fast
 
 ## Features
 
-- **Dynamic Content**: Skills and Projects are fetched from the backend database.
-- **Admin Panel**: Secure interface (`/admin.html`) to Manage (CRUD) Skills and Projects.
-- **Authentication**: JWT secured endpoints for Admin operations.
-- **Contact Form**: Functional API endpoint storing messages in the database.
-- **Anti-Gravity UI**:
-  - Floating elements with randomized phases.
-  - Scroll-based parallax.
-  - Motion pauses on scroll/interaction for a non-distracting experience.
+- **Dynamic Content** — Skills and Projects are stored in the database and fetched at runtime
+- **Admin Panel** — Secured interface at `/admin.html` for full CRUD management of Skills and Projects
+- **JWT Authentication** — All admin operations require a valid token
+- **Contact Form** — Submissions are stored directly in the database
+- **Animated UI** — Floating elements with randomized phases, scroll-based parallax, and motion that pauses on interaction
 
 ## Getting Started
 
 ### Prerequisites
 
-- **Java 17** or higher
-- **MySQL** (running locally)
+- Java 17+
+- MySQL (running locally)
 
 ### Database Setup
-
-1. Create a MySQL database named `portfolio_db`.
-2. The application will automatically create tables (`users`, `skills`, `projects`, `contacts`) on the first run.
-
 ```sql
 CREATE DATABASE portfolio_db;
 ```
 
+Tables (`users`, `skills`, `projects`, `contacts`) are created automatically on first run.
+
 ### Configuration
 
-The application is configured for MySQL by default. Update `src/main/resources/application.properties` with your credentials:
-
+Update `src/main/resources/application.properties` with your database credentials:
 ```properties
 spring.datasource.url=jdbc:mysql://localhost:3306/portfolio_db
-spring.datasource.username=root
+spring.datasource.username=your_username
 spring.datasource.password=your_password
 ```
 
-### Running the Application
+### Running
 
-**Option 1: Automatic Script (Recommended)**
-If you don't have Maven installed, simply run the included PowerShell script. It will download a local copy of Maven and start the app.
-```powershell
-./run.ps1
-```
-
-**Option 2: Manual (If Maven is installed)**
+**With Maven installed:**
 ```bash
 mvn spring-boot:run
 ```
 
-The server will start on `http://localhost:8080`.
+**Without Maven (Windows):**
+```powershell
+./run.ps1
+```
+This script downloads a local Maven copy and starts the app automatically.
 
-### Accessing the Portfolio
+The server starts at `http://localhost:8080`.
 
-- **Public Site**: Open `http://localhost:8080` in your browser.
-- **Admin Panel**: Click "Admin" in the navigation or go to `http://localhost:8080/admin.html`.
+## Accessing the App
 
-### Admin Credentials
+- **Portfolio** → `http://localhost:8080`
+- **Admin Panel** → `http://localhost:8080/admin.html`
 
-A default admin user is created on startup:
-- **Username**: `admin`
-- **Password**: `admin123`
+> Use the Admin panel to add your Skills and Projects. The public site shows placeholder content until data is populated.
 
-*Note: Use the Admin panel to populate your Skills and Projects. The public site will show placeholder messages until content is added.*
+## API Reference
 
-## API Endpoints
+**Public**
+- `GET /api/skills` — List all skills
+- `GET /api/projects` — List all projects
+- `POST /api/contact` — Submit contact form
 
-- **Public**
-  - `GET /api/skills` - List all skills
-  - `GET /api/projects` - List all projects
-  - `POST /api/contact` - Submit contact form
-- **Admin (Requires JWT)**
-  - `POST /api/auth/login` - Authenticate
-  - `POST /api/skills` - Create Skill
-  - `DELETE /api/skills/{id}` - Delete Skill
-  - `POST /api/projects` - Create Project
-  - `DELETE /api/projects/{id}` - Delete Project
+**Admin (JWT required)**
+- `POST /api/auth/login` — Authenticate and receive token
+- `POST /api/skills` — Add a skill
+- `DELETE /api/skills/{id}` — Remove a skill
+- `POST /api/projects` — Add a project
+- `DELETE /api/projects/{id}` — Remove a project
 
 ---
-*Built to demonstrate "Backend Stability with Frontend Finesse".*
+
+*Built to demonstrate backend stability with frontend finesse.*
